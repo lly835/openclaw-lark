@@ -24,6 +24,7 @@ import {
   runDiagnosis,
   traceByMessageId,
 } from './src/commands/diagnose';
+import { registerFeishuAccountAddCli } from './src/commands/account-add';
 import { registerCommands } from './src/commands/index';
 import { larkLogger } from './src/core/lark-logger';
 import { emitSecurityWarnings } from './src/core/security-check';
@@ -145,6 +146,8 @@ const plugin = {
     // CLI: openclaw feishu-diagnose [--trace <messageId>]
     api.registerCli(
       (ctx) => {
+        registerFeishuAccountAddCli(ctx);
+
         ctx.program
           .command('feishu-diagnose')
           .description('运行飞书插件诊断，检查配置、连通性和权限状态')
@@ -177,7 +180,7 @@ const plugin = {
             }
           });
       },
-      { commands: ['feishu-diagnose'] },
+      { commands: ['feishu-account-add', 'feishu-diagnose'] },
     );
 
     // Chat commands: /feishu_diagnose, /feishu_doctor, /feishu_auth, /feishu
