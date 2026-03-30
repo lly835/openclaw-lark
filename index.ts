@@ -24,7 +24,7 @@ import {
   runDiagnosis,
   traceByMessageId,
 } from './src/commands/diagnose';
-import { registerFeishuAccountAddCli } from './src/commands/account-add';
+import { registerFeishuCreateBotCli } from './src/commands/create-bot';
 import { registerCommands } from './src/commands/index';
 import { larkLogger } from './src/core/lark-logger';
 import { emitSecurityWarnings } from './src/core/security-check';
@@ -146,7 +146,7 @@ const plugin = {
     // CLI: openclaw feishu-diagnose [--trace <messageId>]
     api.registerCli(
       (ctx) => {
-        registerFeishuAccountAddCli(ctx);
+        registerFeishuCreateBotCli(ctx);
 
         ctx.program
           .command('feishu-diagnose')
@@ -180,7 +180,7 @@ const plugin = {
             }
           });
       },
-      { commands: ['feishu-account-add', 'feishu-diagnose'] },
+      { commands: ['feishu-create-bot', 'feishu-diagnose'] },
     );
 
     // Chat commands: /feishu_diagnose, /feishu_doctor, /feishu_auth, /feishu
